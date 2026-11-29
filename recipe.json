@@ -1,0 +1,83 @@
+{
+  "name": "midimon",
+  "version": 11,
+  "interface": 1,
+  "build": "build_midimon",
+  "sources": [
+    "examples/midimon/midimon.cpp",
+    "examples/midimon/midimon_card.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": {
+    "level": 9,
+    "frame": "midimon_frame",
+    "pick": null,
+    "pictures": false,
+    "input": "midimon_input",
+    "folders": [],
+    "asks": [
+      {
+        "kind": "engine",
+        "name": "midi mon",
+        "stereo": false,
+        "cycles": 3000,
+        "voice_bytes": 0,
+        "voice_align": 4,
+        "render": "midimon_render",
+        "reset": null,
+        "shown": "midimon_shown",
+        "params": [
+          {
+            "name": "page",
+            "low": 0,
+            "high": 2,
+            "start": 0
+          },
+          {
+            "name": "root",
+            "low": 0,
+            "high": 11,
+            "start": 0
+          },
+          {
+            "name": "type",
+            "low": 0,
+            "high": 53,
+            "start": 0
+          },
+          {
+            "name": "invert",
+            "low": 0,
+            "high": 6,
+            "start": 0
+          }
+        ],
+        "sounds": []
+      },
+      {
+        "kind": "notes",
+        "name": "midimon",
+        "note": "midimon_note"
+      },
+      {
+        "kind": "sequencer",
+        "name": "midimon-poly",
+        "synth_only": true,
+        "all_midi": true,
+        "shown": null,
+        "tick": null,
+        "key": "midimon_capture",
+        "run": "midimon_capture_run",
+        "octave": null,
+        "playing": null
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}

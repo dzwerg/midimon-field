@@ -1,0 +1,9 @@
+*.pack
+*.o
+*.elf
+*.exe
+/test
+/tests/test
+/build/
+/out/
+__pycache__/

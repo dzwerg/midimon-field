@@ -1,0 +1,75 @@
+HISTORICAL DEVELOPMENT NOTES (not current release instructions).
+Current controls and build instructions: README.md.
+
+ MIDI-MON FIELD v0.6 INPUTFIX
+v0.4: T1-T4 pages (unshifted), blue zoom, green page, white octave, orange live/library. In library shift blue/root, green/type, white/inversion. T2 note callbacks only, not raw MIDI. T3/T4 unavailable without raw hook; BLE bridge disabled. Device and Blackfin build untested. T1-T4 intercepted only while own page shown; use SHIFT+T keys for stock functions where supported.
+
+Version 5 DIVFIX: explicit unsigned binary division for geometry and timestamps; no runtime signed division expressions. Build rejects unresolved division/modulo helpers. Blackfin build and device test pending.
+
+Version 6: accept OP1F_KEY_THREAD (1) for encoder and T1-T4 events; reject audio-thread events. Other behavior unchanged. Device test pending.
+
+Version 7 SCROLL: SHIFT+blue in live keyboard moves by one white key, bounded to MIDI 0..127. 88 keys fixed A0-C8. White encoder first turn restores AUTO after manual scroll. Library SHIFT+blue still selects root. Blackfin/device test pending.
+
+Version 8 CHORD UPDATE: 54 exact pitch-class masks, 12 roots, shared library, 7-note voicings, up to 6 inversions. Bass-root matches first, then other roots; ambiguous names are not unique. One normal-size line: distinct note names left and chord right, blank for no match. No octave suffixes. Raw MIDI hooks still unavailable.
+
+Chord list:
+maj: 0,4,7
+m: 0,3,7
+7: 0,4,7,10
+maj7: 0,4,7,11
+m7: 0,3,7,10
+dim: 0,3,6
+aug: 0,4,8
+sus2: 0,2,7
+sus4: 0,5,7
+6: 0,4,7,9
+m6: 0,3,7,9
+9: 0,4,7,10,14
+m9: 0,3,7,10,14
+5: 0,7
+dim7: 0,3,6,9
+m7b5: 0,3,6,10
+mMaj7: 0,3,7,11
+7sus4: 0,5,7,10
+7sus2: 0,2,7,10
+add9: 0,4,7,14
+madd9: 0,3,7,14
+maj9: 0,4,7,11,14
+6/9: 0,4,7,9,14
+m6/9: 0,3,7,9,14
+11: 0,4,7,10,14,17
+m11: 0,3,7,10,14,17
+maj11: 0,4,7,11,14,17
+13: 0,4,7,10,14,17,21
+m13: 0,3,7,10,14,17,21
+maj13: 0,4,7,11,14,17,21
+7b5: 0,4,6,10
+7#5: 0,4,8,10
+maj7b5: 0,4,6,11
+maj7#5: 0,4,8,11
+7b9: 0,4,7,10,13
+7#9: 0,4,7,10,15
+7#11: 0,4,7,10,18
+7b13: 0,4,7,10,20
+9b5: 0,4,6,10,14
+9#5: 0,4,8,10,14
+9#11: 0,4,7,10,14,18
+maj9#11: 0,4,7,11,14,18
+13b9: 0,4,7,10,13,21
+13#11: 0,4,7,10,14,18,21
+7b9b5: 0,4,6,10,13
+7b9#5: 0,4,8,10,13
+7#9b5: 0,4,6,10,15
+7#9#5: 0,4,8,10,15
+add11: 0,4,7,17
+madd11: 0,3,7,17
+add#11: 0,4,7,18
+mMaj9: 0,3,7,11,14
+9sus4: 0,5,7,10,14
+13sus4: 0,5,7,10,14,21
+
+Version 9 POLYFIX / CLEAN UI: T1/T2 only, no headings; green selects 0..1. Normal-size note names with MIDI octaves (60=C4), repeated pitch classes in different octaves displayed. If the one-line space is exceeded the text is truncated; keyboard retains all captured notes.
+Optional pre-voice capture: select midimon-poly in the synth sequencer list and turn the sequencer ON, then return to the MIDI MON synth page. The Level 5 key callback takes local and MIDI notes while this engine page is visible, records them without creating a synth voice or sending MIDI, and handles matching key releases. Otherwise normal notes hook is used. It is not a global router. More than six simultaneous notes requires on-device testing. T2 uses the same event recorder. Blackfin compile and device test pending.
+
+VERSION 10 SCORE
+Encoder index 1: KEYBOARD / SCORE / MON. T1 keyboard, T2 event monitor. SCORE is fullscreen with the same held notes and chord library, no keyboard. Staff uses sharp spelling and octave displacement for extreme notes; noteheads do not encode rhythm. Original Level 5 capture and DIVFIX retained.
