@@ -1,3 +1,5 @@
+![MIDI-MON FIELD](assets/banner.png)
+
 # MIDI-MON FIELD v1.0
 
 A silent MIDI note monitor and chord reference synth engine for the Teenage Engineering OP-1 Field, using [open-field](https://github.com/LaP0573/open-field). Based on development version 0.10 SCORE. Firmware profile: OP-1 Field 1.7.3. Pack name `midimon`, internal version 11, level 9.
